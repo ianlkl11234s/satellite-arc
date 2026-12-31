@@ -51,6 +51,13 @@
 | 地球夜景 | NASA Black Marble |
 | 行星圖片 | Solar System Scope（CC BY 4.0） |
 
+## 怎麼做到的
+
+- **每一格畫面只計算四分之一的衛星。** 衛星這麼多，完整的軌道公式（SGP4）算起來太慢。其他衛星先依上次的速度直線前進，輪到時再重新計算。見 [`GlobeScene.ts`](src/globe/GlobeScene.ts)。
+- **高度刻意壓縮過。** 照真實比例，低軌衛星會貼在地球上，高軌衛星則遠在畫面外。我們用高度的平方根，讓兩者都放得進來。見 [`coordinates.ts`](src/globe/coordinates.ts)。
+- **不合理的結果會被移除。** 太舊的軌道資料可能讓衛星一路飛出去，所以網站會剔除不可能的位置和速度。
+- **太陽系在你的瀏覽器裡計算。** 載入軌道資料後，網站替每個小天體解克卜勒方程式，再把前後結果平滑地連起來。見 [`SolarSystemScene.ts`](src/solarsystem/SolarSystemScene.ts)。
+
 ## 在自己的電腦執行
 
 你需要 [Node.js](https://nodejs.org) 22 以上版本。衛星、發射任務和小行星都來自 Supabase 資料庫，這部分沒有公開。**沒有自己的資料庫，地圖上就不會有衛星。** 如果只是想看看，請用[線上網站](https://satellite-arc.itsmigu.com/)。

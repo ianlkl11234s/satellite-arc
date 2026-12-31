@@ -53,6 +53,13 @@ Don't use this site for tracking or safety decisions.
 | Earth at night | NASA Black Marble |
 | Planet images | Solar System Scope (CC BY 4.0) |
 
+## How it works
+
+- **Only a quarter of the satellites are calculated in each frame.** The full orbit formula (SGP4) is slow for this many objects. The rest keep moving in a straight line from their last known speed, until their turn comes. See [`GlobeScene.ts`](src/globe/GlobeScene.ts).
+- **Height is squeezed on purpose.** At true scale, low satellites would touch the globe and high ones would be far off the screen. We use the square root of the height, so both fit. See [`coordinates.ts`](src/globe/coordinates.ts).
+- **Bad results are removed.** Old orbit data can send a satellite flying off into space. The site drops positions and speeds that can't be real.
+- **The Solar System is calculated in your browser.** After the orbit data loads, the site solves Kepler's equation for each small body and draws smooth movement between the results. See [`SolarSystemScene.ts`](src/solarsystem/SolarSystemScene.ts).
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or later. Satellites, launches and asteroids come from a Supabase database that we don't share. **Without your own database, the map will have no satellites.** If you just want to look around, use the [live site](https://satellite-arc.itsmigu.com/).
