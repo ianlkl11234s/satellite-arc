@@ -71,7 +71,9 @@ Built with React, TypeScript, Vite, Three.js and satellite.js. For how we calcul
 
 ## License
 
-This repository doesn't have a license yet. You can read the code, but please [ask first](https://github.com/ianlkl11234s/satellite-arc/issues) if you want to reuse it. The data follows each source's own terms.
+The code uses the [MIT License](LICENSE). You are free to use and change it.
+
+**The MIT License does not cover the data or the planet images.** Each source sets its own terms.
 
 ---
 
